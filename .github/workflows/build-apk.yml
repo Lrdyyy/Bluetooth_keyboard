@@ -11,13 +11,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
       - name: Build
         run: |
-          echo "Repo contents:"; ls -la
           SETTINGS=$(find . -name settings.gradle.kts -not -path "./.git/*" | head -1)
           if [ -z "$SETTINGS" ]; then echo "settings.gradle.kts not found - project files missing"; exit 1; fi
           cd "$(dirname "$SETTINGS")"
